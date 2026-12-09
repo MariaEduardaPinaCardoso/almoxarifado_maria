@@ -1,0 +1,47 @@
+# banco/conexao.py — abre a conexão com o MySQL
+
+# Todo repositório chama conectar() quando precisa falar com o banco.
+
+ 
+
+import mysql.connector
+
+ 
+
+from banco.config import CONFIG
+
+ 
+
+ 
+
+# Abre uma conexão nova e devolve. Quem chama fecha (com o with).
+
+def conectar():
+
+    return mysql.connector.connect(**CONFIG)
+
+import certifi
+
+ 
+
+CONFIG = {
+
+    "host": "gateway01.sa-east-1.prod.aws.tidbcloud.com",
+
+    "port": 4000,                      # no TiDB a porta é 4000, não 3306
+
+    "user": "4Uwd7s31frEuxqW.root",   # o prefixo vem antes do ponto
+
+    "password": "UGl7Eu1GcB2VEGvF",     # ← a senha que a professora passa
+
+    "database": "almoxarifado",       # ← o SEU banco (ex.: almox_ana)
+
+    # A nuvem só aceita conexão segura: o certifi entrega o certificado
+
+    "ssl_ca": certifi.where(),
+
+    "ssl_verify_cert": True,
+
+    "ssl_verify_identity": True,
+
+}

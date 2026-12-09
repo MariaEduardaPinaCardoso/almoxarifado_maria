@@ -1,75 +1,75 @@
+# almoxarifado.py — a classe Almoxarifado guarda os produtos de uma unidade
 
-# produtos/almoxarifado.py — a classe Almoxarifado guarda os produtos de uma unidade
 class Almoxarifado:
- # Construtor: o almoxarifado nasce com o nome da unidade e sem produtos
+    # Construtor: o almoxarifado nasce com o nome da unidade e sem produtos
     def __init__(self, unidade):
         self.unidade = unidade
         self.produtos = []
- # Guarda um objeto Produto no fim da lista
+
+    # Guarda um objeto Produto no fim da lista
     def adicionar(self, produto):
         self.produtos.append(produto)
- # Busca um produto pelo código
+
+    # Conta quantos produtos estão com quantidade zero (exemplo resolvido)
+    def contar_em_falta(self):
+        total = 0
+        for p in self.produtos:
+            if p.situacao() == "Em falta":
+                total = total + 1
+        return total
+
+    # 1. Devolve o Produto com esse código, ou None se não achar
     def buscar(self, codigo):
         for p in self.produtos:
             if p.codigo == codigo:
                 return p
         return None
 
-    # Registra a entrada de produtos
+    # 2. Registra a entrada; False se o código não existe
     def entrada(self, codigo, qtd):
         p = self.buscar(codigo)
-
         if p is None:
             return False
-
         p.entrada(qtd)
         return True
 
-    # Registra a saída de produtos
+    # 3. Registra a saída; devolve o que o saida() do produto devolver
     def saida(self, codigo, qtd):
         p = self.buscar(codigo)
-
         if p is None:
             return False
-
         return p.saida(qtd)
 
-    # Devolve todos os produtos em formato de lista
+    # 4. Lista de dicionários, um por produto
     def listar(self):
         lista = []
-
         for p in self.produtos:
             lista.append(p.listar_produtos())
-
         return lista
 
-    # Monta a solicitação de compra
+    # 5. Só os produtos que não estão OK, com código, nome e situação
     def solicitacao_compra(self):
-        lista = []
-
+        pedido = []
         for p in self.produtos:
             if p.situacao() != "OK":
-                lista.append({
+                pedido.append({
                     "codigo": p.codigo,
                     "nome": p.nome,
-                    "situacao": p.situacao()
+                    "situacao": p.situacao(),
                 })
+        return pedido
 
-        return lista
-
-    # Calcula o valor total do estoque
+    # 6. Soma quantidade × preço de todos os produtos
     def valor_estoque(self):
         total = 0
-
         for p in self.produtos:
-            total = total + (p.quantidade * p.preco)
-
+            total = total + p.quantidade * p.preco
         return total
 
-    # Devolve os dados do almoxarifado em um dicionário
+    # 7. O almoxarifado inteiro em um dicionário
     def para_dicionario(self):
         return {
             "unidade": self.unidade,
             "total_produtos": len(self.produtos),
-            "produtos": self.listar()
+            "produtos": self.listar(),
         }
